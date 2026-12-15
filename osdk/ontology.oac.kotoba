@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-6511
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.lifeinsuranceunderwriting.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-6511")
+  (:iri-base "https://itonami.cloud/ns/life-insurance-underwriting#")
+
+  (class :life-insurance-underwriting/InsuranceApplication
+    (:extends [:kotoba/Resource])
+    (:implements [:life-insurance-underwriting/DomainGovernedArtifact])
+    (:primary-key :life-insurance-underwriting/entityId)
+    (:required [:life-insurance-underwriting/entityId :life-insurance-underwriting/applicantName :life-insurance-underwriting/applicantDob :life-insurance-underwriting/coverageAmount :life-insurance-underwriting/policyTermYears :life-insurance-underwriting/submissionTimestamp :life-insurance-underwriting/kycComplete])
+    (:invariant "No PolicyDecision may reach BIND status unless all applicable RegulatoryRule instances with severity BLOCK are satisfied.")
+    (:meaning "Regulatory enforcement layer that validates every policy decision against active RegulatoryRule instances and can override or block non-comp"))
+
+  (class :life-insurance-underwriting/RiskAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:life-insurance-underwriting/DomainGovernedArtifact])
+    (:primary-key :life-insurance-underwriting/entityId)
+    (:required [:life-insurance-underwriting/entityId :life-insurance-underwriting/riskScore :life-insurance-underwriting/mortalityRating :life-insurance-underwriting/morbidityRating :life-insurance-underwriting/assessmentTimestamp :life-insurance-underwriting/automated])
+    (:invariant "RiskAssessment records with automated=true must always be routed through the UnderwritingGovernor before a PolicyDecision is rendered.")
+    (:meaning "Automated underwriting agent that drafts risk assessments, normalizes application intake, and flags thin KYC files, but never issues a final"))
+
+  (class :life-insurance-underwriting/PolicyDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:life-insurance-underwriting/DomainGovernedArtifact])
+    (:primary-key :life-insurance-underwriting/entityId)
+    (:required [:life-insurance-underwriting/entityId :life-insurance-underwriting/decisionCode :life-insurance-underwriting/approvedPremium :life-insurance-underwriting/decisionTimestamp :life-insurance-underwriting/governorOverride :life-insurance-underwriting/auditTrailId])
+    (:invariant "Each AuditLedgerEntry.payloadHash must incorporate the previous entry's payloadHash to form a verifiable hash chain.")
+    (:meaning "Immutable, append-only event log that provides tamper-evident provenance for every underwriting state transition."))
+
+  (class :life-insurance-underwriting/RegulatoryRule
+    (:extends [:kotoba/Resource])
+    (:implements [:life-insurance-underwriting/DomainGovernedArtifact])
+    (:primary-key :life-insurance-underwriting/entityId)
+    (:required [:life-insurance-underwriting/entityId :life-insurance-underwriting/jurisdictionCode :life-insurance-underwriting/ruleCategory :life-insurance-underwriting/severity :life-insurance-underwriting/effectiveDate :life-insurance-underwriting/isActive])
+    (:invariant "A PolicyDecision cannot transition to BIND unless linked RiskAssessment, satisfied RegulatoryRule, and AuditLedgerEntry records all exist.")
+    (:meaning "Final gate function that checks all preconditions (risk assessment complete, governor approved, audit entry written) before allowing a polic"))
+
+  (class :life-insurance-underwriting/CorporateIntelligence
+    (:extends [:kotoba/Resource])
+    (:implements [:life-insurance-underwriting/DomainGovernedArtifact])
+    (:primary-key :life-insurance-underwriting/entityId)
+    (:required [:life-insurance-underwriting/entityId :life-insurance-underwriting/entityLegalName :life-insurance-underwriting/ownershipStructure :life-insurance-underwriting/sanctionsFlag :life-insurance-underwriting/enrichmentTimestamp :life-insurance-underwriting/confidenceScore])
+    (:invariant "CorporateIntelligence records with sanctionsFlag=true must prevent automatic BIND and force escalation to a human underwriter.")
+    (:meaning "Optional enrichment service that attaches corporate-intelligence data (ownership, sanctions, financials) to applications for enhanced due di"))
+
+  (class :life-insurance-underwriting/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:life-insurance-underwriting/DomainGovernedArtifact])
+    (:primary-key :life-insurance-underwriting/entityId)
+    (:required [:life-insurance-underwriting/entityId :life-insurance-underwriting/eventType :life-insurance-underwriting/actorId :life-insurance-underwriting/eventTimestamp :life-insurance-underwriting/payloadHash :life-insurance-underwriting/chainIndex])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable, append-only audit record capturing state transitions, decisions, and governance actions in the underwriting pipeline."))
+
+  (relation :life-insurance-underwriting/applicationHasRiskAssessment
+    (:from :life-insurance-underwriting/InsuranceApplication)
+    (:to :life-insurance-underwriting/RiskAssessment)
+    (:foreign-key :life-insurance-underwriting/entityId))
+
+  (relation :life-insurance-underwriting/riskAssessmentDrivesPolicyDecision
+    (:from :life-insurance-underwriting/RiskAssessment)
+    (:to :life-insurance-underwriting/PolicyDecision)
+    (:foreign-key :life-insurance-underwriting/entityId))
+
+  (relation :life-insurance-underwriting/policyDecisionGovernedByRule
+    (:from :life-insurance-underwriting/PolicyDecision)
+    (:to :life-insurance-underwriting/RegulatoryRule)
+    (:foreign-key :life-insurance-underwriting/entityId))
+
+  (relation :life-insurance-underwriting/applicationEnrichedByCorporateIntelligence
+    (:from :life-insurance-underwriting/InsuranceApplication)
+    (:to :life-insurance-underwriting/CorporateIntelligence)
+    (:foreign-key :life-insurance-underwriting/entityId))
+
+  (relation :life-insurance-underwriting/policyDecisionLoggedInAuditLedger
+    (:from :life-insurance-underwriting/PolicyDecision)
+    (:to :life-insurance-underwriting/AuditLedgerEntry)
+    (:foreign-key :life-insurance-underwriting/entityId))
+
+  (action :life-insurance-underwriting/submit-insurance-application
+    (:target :life-insurance-underwriting/InsuranceApplication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new insurance application record from applicant intake data, triggering the underwriting pipeline."))
+
+  (action :life-insurance-underwriting/run-risk-assessment
+    (:target :life-insurance-underwriting/RiskAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Invokes the Underwriter-LLM or human underwriter to produce a risk assessment for a given application."))
+
+  (action :life-insurance-underwriting/render-policy-decision
+    (:target :life-insurance-underwriting/PolicyDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Produces a final underwriting decision (bind, decline, refer, or modify) based on the risk assessment and applicable regulatory rules."))
+
+  (action :life-insurance-underwriting/enforce-governor-override
+    (:target :life-insurance-underwriting/PolicyDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Allows the UnderwritingGovernor to override or block a policy decision when a regulatory rule violation is detected."))
+
+  (action :life-insurance-underwriting/append-audit-ledger-entry
+    (:target :life-insurance-underwriting/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable, hash-chained entry to the audit ledger for any state transition in the underwriting pipeline."))
+
+  (action :life-insurance-underwriting/refresh-corporate-intelligence
+    (:target :life-insurance-underwriting/CorporateIntelligence)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers a re-enrichment of corporate intelligence data for an application's associated entities, checking for sanctions and ownership changes."))
+
+)

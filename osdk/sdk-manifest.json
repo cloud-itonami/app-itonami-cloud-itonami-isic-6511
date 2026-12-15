@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-651-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic6511",
+  "ontologySha256": "6015c7c2b7d15e2e7094e0ad031ba4d3329d7430f88918c9378c5332b3fb6ead",
+  "ontologyMetadataSha256": "e60d2de21c4591dba1e8a1f6b3a01914067d4e516afbb471eaff474835af280e",
+  "sdkTreeSha256": "989edbd4775d4c484664e140774847b57d0f0fd12c4ca6f1783fecdb3740023a",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "f4ae73e332e47fc248a0288b305491a274c201c3621c019055d3711b958e20ab"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "40cb6dccb587fbbfb2a78ced663e6c77207c4013a9ce0f28e70e3d6a593bc5e0"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "364ad2c8a2e6414e147fa33adb411296a60f7dd0754e3d57b6dc46f74d395008"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditLedgerEntry.ts",
+      "sha256": "13312818ed4716d263b2af1585f8bae034c04831832f6feda949606f3110c175"
+    },
+    {
+      "path": "sdk/ontology/actions/enforceGovernorOverride.ts",
+      "sha256": "ca3f060ce9b5273d29836408fdb2ed8228f5423db97da1221f7d7bb1cc1a01c2"
+    },
+    {
+      "path": "sdk/ontology/actions/refreshCorporateIntelligence.ts",
+      "sha256": "7c7d43c19321ac9dffc4a92cf36914de930dddb061ac2b368d46f2abe0175ab8"
+    },
+    {
+      "path": "sdk/ontology/actions/renderPolicyDecision.ts",
+      "sha256": "7fb6404ecab8bb4441a49a4d275bf9d09c710185cfb3ee31edfa547c4ef0d171"
+    },
+    {
+      "path": "sdk/ontology/actions/runRiskAssessment.ts",
+      "sha256": "06bdff5476a936ef8df2a53ae2693675ef147e19f84d0d1ae1e14ba4051a8785"
+    },
+    {
+      "path": "sdk/ontology/actions/submitInsuranceApplication.ts",
+      "sha256": "9f00cf54b342b11e9b1013041772c38ba33f1178a2bcb9c3d519eb26babc0f75"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "5cc3cfbff621e6d1b682bf83597271b1a38255da9982614e071d365184243502"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "bb4a1d7bbd346ef192c12519b55e44fbf6088eb7aa88f488a7fe020bb485a09f"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "f1c4a786284682f8b93900898ca7e3b586a5ffc72da1c7a2aef0fabe57e60556"
+    },
+    {
+      "path": "sdk/ontology/objects/CorporateIntelligence.ts",
+      "sha256": "84c49247173153557ac1040d0e68c423481bb1d7571aa26778d5d8c4ef0805b5"
+    },
+    {
+      "path": "sdk/ontology/objects/InsuranceApplication.ts",
+      "sha256": "0f62ef01e2f8b7224243aeed06e14bcf2994c24b41c56c331eb8e2edfdcd32fa"
+    },
+    {
+      "path": "sdk/ontology/objects/PolicyDecision.ts",
+      "sha256": "3bcce53d3a5a83a4a4739f627648f8d955b90620dd5c6ad97c7a71813d005cfc"
+    },
+    {
+      "path": "sdk/ontology/objects/RegulatoryRule.ts",
+      "sha256": "fff4c8b74faefb89318103998df9f103879b02fab20a250f6cab5e82aa71ee6b"
+    },
+    {
+      "path": "sdk/ontology/objects/RiskAssessment.ts",
+      "sha256": "121a75ce02277e506354a250f5997080dc959bea6f0edc6f7ea54bf5af906bea"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
