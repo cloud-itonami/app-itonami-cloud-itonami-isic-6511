@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RiskAssessment } from './RiskAssessment.js';
-import type { CorporateIntelligence } from './CorporateIntelligence.js';
+import type { Isic6511ConceptNode } from './Isic6511ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,46 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace InsuranceApplication {
+export namespace Isic6511CrosswalkEdge {
   export type PropertyKeys =
-    | 'applicantDob'
-    | 'applicantName'
-    | 'coverageAmount'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'kycComplete'
-    | 'policyTermYears'
-    | 'submissionTimestamp'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly corporateIntelligenceRecords: CorporateIntelligence.ObjectSet;
-    readonly riskAssessments: RiskAssessment.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic6511ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApplicantDob'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly applicantDob: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ApplicantName'
+     *   display name: 'ConceptNodeId'
      */
-    readonly applicantName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CoverageAmount'
-     */
-    readonly coverageAmount: $PropType['double'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,15 +58,15 @@ export namespace InsuranceApplication {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -89,21 +82,33 @@ export namespace InsuranceApplication {
     /**
      *   property status: active
      *
-     *   display name: 'KycComplete'
+     *   display name: 'MappingRelation'
      */
-    readonly kycComplete: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyTermYears'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly policyTermYears: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmissionTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly submissionTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace InsuranceApplication {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<InsuranceApplication, InsuranceApplication.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6511CrosswalkEdge, Isic6511CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InsuranceApplication.Props = keyof InsuranceApplication.Props,
-  > = $Osdk.Instance<InsuranceApplication, OPTIONS, K>;
+    K extends keyof Isic6511CrosswalkEdge.Props = keyof Isic6511CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic6511CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InsuranceApplication.Props = keyof InsuranceApplication.Props,
+    K extends keyof Isic6511CrosswalkEdge.Props = keyof Isic6511CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface InsuranceApplication extends $ObjectTypeDefinition {
+export interface Isic6511CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'InsuranceApplication';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic6511CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: InsuranceApplication.ObjectSet;
-    props: InsuranceApplication.Props;
-    linksType: InsuranceApplication.Links;
-    strictProps: InsuranceApplication.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'InsuranceApplication';
-    description: 'A life-insurance application intake record submitted by an applicant, containing personal, health, and financial disclosures used to initiate underwriting.';
-    displayName: 'Insurance Application';
+    objectSet: Isic6511CrosswalkEdge.ObjectSet;
+    props: Isic6511CrosswalkEdge.Props;
+    linksType: Isic6511CrosswalkEdge.Links;
+    strictProps: Isic6511CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic6511CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-6511 concepts to external registries.';
+    displayName: 'ISIC-6511 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,37 +160,30 @@ export interface InsuranceApplication extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      corporateIntelligenceRecords: $ObjectMetadata.Link<CorporateIntelligence, true>;
-      riskAssessments: $ObjectMetadata.Link<RiskAssessment, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic6511ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApplicantDob'
+       *   display name: 'CanonicalTargetId'
        */
-      applicantDob: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ApplicantName'
+       *   display name: 'ConceptNodeId'
        */
-      applicantName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CoverageAmount'
-       */
-      coverageAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,15 +193,15 @@ export interface InsuranceApplication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,21 +217,33 @@ export interface InsuranceApplication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'KycComplete'
+       *   display name: 'MappingRelation'
        */
-      kycComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyTermYears'
+       *   display name: 'OntologyVerificationState'
        */
-      policyTermYears: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmissionTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      submissionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface InsuranceApplication extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.InsuranceApplication';
+    rid: 'ri.Isic6511CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const InsuranceApplication = {
+export const Isic6511CrosswalkEdge = {
   type: 'object',
-  apiName: 'InsuranceApplication',
+  apiName: 'Isic6511CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.InsuranceApplication',
+    rid: 'ri.Isic6511CrosswalkEdge',
   },
-} satisfies InsuranceApplication & { internalDoNotUseMetadata: { rid: string } } as InsuranceApplication;
+} satisfies Isic6511CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic6511CrosswalkEdge;

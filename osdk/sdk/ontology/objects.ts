@@ -1,6 +1,6 @@
-export { AuditLedgerEntry } from './objects/AuditLedgerEntry.js';
-export { CorporateIntelligence } from './objects/CorporateIntelligence.js';
-export { InsuranceApplication } from './objects/InsuranceApplication.js';
-export { PolicyDecision } from './objects/PolicyDecision.js';
-export { RegulatoryRule } from './objects/RegulatoryRule.js';
-export { RiskAssessment } from './objects/RiskAssessment.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic6511ConceptNode } from './objects/Isic6511ConceptNode.js';
+export { Isic6511CrosswalkEdge } from './objects/Isic6511CrosswalkEdge.js';
+export { Isic6511Receipt } from './objects/Isic6511Receipt.js';
+export { Isic6511SchemeEntry } from './objects/Isic6511SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

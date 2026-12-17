@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { InsuranceApplication } from './InsuranceApplication.js';
-import type { PolicyDecision } from './PolicyDecision.js';
+import type { Isic6511SchemeEntry } from './Isic6511SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RiskAssessment {
+export namespace Isic6511Receipt {
   export type PropertyKeys =
-    | 'assessmentTimestamp'
-    | 'automated'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'morbidityRating'
-    | 'mortalityRating'
-    | 'riskScore'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly application: $SingleLinkAccessor<InsuranceApplication>;
-    readonly policyDecisions: PolicyDecision.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic6511SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssessmentTimestamp'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assessmentTimestamp: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Automated'
-     */
-    readonly automated: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,12 +58,6 @@ export namespace RiskAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -82,21 +70,39 @@ export namespace RiskAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'MorbidityRating'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly morbidityRating: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MortalityRating'
+     *   display name: 'ReceiptId'
      */
-    readonly mortalityRating: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RiskScore'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly riskScore: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace RiskAssessment {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RiskAssessment, RiskAssessment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6511Receipt, Isic6511Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RiskAssessment.Props = keyof RiskAssessment.Props,
-  > = $Osdk.Instance<RiskAssessment, OPTIONS, K>;
+    K extends keyof Isic6511Receipt.Props = keyof Isic6511Receipt.Props,
+  > = $Osdk.Instance<Isic6511Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RiskAssessment.Props = keyof RiskAssessment.Props,
+    K extends keyof Isic6511Receipt.Props = keyof Isic6511Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RiskAssessment extends $ObjectTypeDefinition {
+export interface Isic6511Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RiskAssessment';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic6511Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RiskAssessment.ObjectSet;
-    props: RiskAssessment.Props;
-    linksType: RiskAssessment.Links;
-    strictProps: RiskAssessment.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'RiskAssessment';
-    description: 'An underwriting risk evaluation produced by the Underwriter-LLM or human underwriter, scoring mortality, morbidity, and other risk factors against policy guidelines.';
-    displayName: 'Risk Assessment';
+    objectSet: Isic6511Receipt.ObjectSet;
+    props: Isic6511Receipt.Props;
+    linksType: Isic6511Receipt.Links;
+    strictProps: Isic6511Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic6511Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-6511.';
+    displayName: 'ISIC-6511 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,24 @@ export interface RiskAssessment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      application: $ObjectMetadata.Link<InsuranceApplication, false>;
-      policyDecisions: $ObjectMetadata.Link<PolicyDecision, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic6511SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssessmentTimestamp'
+       *   display name: 'CanonicalTargetId'
        */
-      assessmentTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Automated'
-       */
-      automated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,12 +193,6 @@ export interface RiskAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -206,21 +205,39 @@ export interface RiskAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MorbidityRating'
+       *   display name: 'OntologyVerificationState'
        */
-      morbidityRating: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MortalityRating'
+       *   display name: 'ReceiptId'
        */
-      mortalityRating: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskScore'
+       *   display name: 'RepositoryAnchorId'
        */
-      riskScore: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface RiskAssessment extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RiskAssessment';
+    rid: 'ri.Isic6511Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RiskAssessment = {
+export const Isic6511Receipt = {
   type: 'object',
-  apiName: 'RiskAssessment',
+  apiName: 'Isic6511Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RiskAssessment',
+    rid: 'ri.Isic6511Receipt',
   },
-} satisfies RiskAssessment & { internalDoNotUseMetadata: { rid: string } } as RiskAssessment;
+} satisfies Isic6511Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic6511Receipt;
